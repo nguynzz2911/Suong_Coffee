@@ -1,0 +1,105 @@
+import {
+  COMBO_DEALS,
+  DRINKS,
+  PROMO_CODES,
+  STORE_BRANCHES,
+} from '../../src/data/catalog.ts';
+
+export const SEED_DRINKS = DRINKS;
+export const SEED_COMBOS = COMBO_DEALS;
+export const SEED_PROMOS = PROMO_CODES;
+export const SEED_BRANCHES = STORE_BRANCHES;
+
+export const SEED_SAMPLE_ORDERS = [
+  {
+    id: 'SG-8401',
+    createdAt: new Date(Date.now() - 35 * 60 * 1000).toISOString(),
+    status: 'brewing',
+    deliveryMethod: 'delivery',
+    branchId: 'branch-q1',
+    customerName: 'Trần Gia Bảo',
+    customerPhone: '0908123456',
+    address: '72 Lê Thánh Tôn, P. Bến Nghé, Quận 1, TP.HCM',
+    deliveryNote: 'Gọi trước khi xuống sảnh',
+    paymentMethod: 'vietqr',
+    subtotal: 120000,
+    shippingFee: 0,
+    discount: 18000,
+    promoCode: 'SUONG15',
+    total: 102000,
+    estimatedMinutes: 25,
+    items: [
+      {
+        drinkId: 'matcha-latte-kem-muoi',
+        name: 'Matcha Uji Kem Phô Mai',
+        image: '/images/matcha-latte-kem-muoi.jpg',
+        basePrice: 59000,
+        unitPrice: 67000,
+        quantity: 1,
+        customization: {
+          size: 'L',
+          sweetness: '50%',
+          ice: 'Ít đá',
+          toppingIds: [],
+          note: 'Đánh kỹ matcha',
+        },
+        isCombo: false,
+        comboDetail: null,
+      },
+      {
+        drinkId: 'ca-phe-muoi',
+        name: 'Cà Phê Muối Huế',
+        image: '/images/ca-phe-muoi.jpg',
+        basePrice: 45000,
+        unitPrice: 53000,
+        quantity: 1,
+        customization: {
+          size: 'L',
+          sweetness: '70%',
+          ice: 'Ít đá',
+          toppingIds: [],
+          note: '',
+        },
+        isCombo: false,
+        comboDetail: null,
+      },
+    ],
+  },
+  {
+    id: 'SG-8395',
+    createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    status: 'completed',
+    deliveryMethod: 'pickup',
+    branchId: 'branch-q3',
+    customerName: 'Lê Thanh Hằng',
+    customerPhone: '0912987654',
+    address: 'Tự đến lấy tại SƯƠNG — Vườn Nắng Xuân Thủy',
+    deliveryNote: '',
+    paymentMethod: 'momo',
+    subtotal: 96000,
+    shippingFee: 0,
+    discount: 0,
+    promoCode: null,
+    total: 96000,
+    estimatedMinutes: 12,
+    items: [
+      {
+        drinkId: 'combo-chieu-thanh-mat',
+        name: 'Combo Chiều Thanh Mát (2 Ly)',
+        image: '/images/tra-dao-cam-sa.jpg',
+        basePrice: 96000,
+        unitPrice: 96000,
+        quantity: 1,
+        customization: {
+          size: 'M',
+          sweetness: '70%',
+          ice: 'Đá vừa',
+          toppingIds: [],
+          note: '',
+        },
+        isCombo: true,
+        comboDetail: '1 Trà Đào Cam Sả (L) + 1 Trà Mãng Cầu Xiêm (L) + miễn phí thạch Ô Long.',
+      },
+    ],
+  },
+];
